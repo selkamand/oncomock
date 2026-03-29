@@ -28,8 +28,9 @@ corresponding full name, first name, and last name.
 This helper is part of a family of \verb{oncoify_*} functions designed to
 standardize inputs into structures suitable for oncoplot-style visualisation.
 
-All names are converted to lowercase prior to processing. The function assumes
-names are space-separated into first and last components.
+All names are converted to lowercase prior to processing.
+The function assumes full names are space-separated into
+first and last names
 }
 \examples{
 oncoify_names(c("Jane Doe", "John Smith"))

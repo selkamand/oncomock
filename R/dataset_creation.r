@@ -21,8 +21,9 @@
 #' }
 #'
 #' @details
-#' All names are converted to lowercase prior to processing. The function assumes
-#' names are space-separated into first and last components.
+#' All names are converted to lowercase prior to processing.
+#' The function assumes full names are space-separated into
+#' first and last names
 #'
 #' @examples
 #' oncoify_names(c("Jane Doe", "John Smith"))
@@ -36,9 +37,7 @@ oncoify_names <- function(fullnames) {
   firstnames <- sub(x = fullnames, pattern = " .*$", replacement = "")
   lastnames <- sub(x = fullnames, pattern = ".* (.*)$", "\\1")
 
-
   # Split firstname into letters (create data.frame)
-
   ls_dfs <- lapply(X = seq_along(fullnames), function(i) {
     fullname <- fullnames[i]
     firstname <- firstnames[i]
@@ -63,7 +62,7 @@ oncoify_names <- function(fullnames) {
       lastname = rep(lastname, times = length(letters)),
       letters = letters,
       position = position,
-      position_index = pos_idx
+      index = pos_idx
     )
   })
 
