@@ -7,7 +7,7 @@
 #' letters. Each letter is represented as a separate row, alongside the
 #' corresponding full name, first name, and last name.
 #'
-#' This helper is part of a family of `oncoify_*` functions designed to
+#' This helper is part of a family of `oncofy_*` functions designed to
 #' standardize inputs into structures suitable for oncoplot-style visualisation.
 #'
 #' @param fullnames A character vector of full names (e.g., `"Jane Doe"`).
@@ -26,10 +26,10 @@
 #' first and last names
 #'
 #' @examples
-#' oncoify_names(c("Jane Doe", "John Smith"))
+#' oncofy_names(c("Jane Doe", "John Smith"))
 #'
 #' @export
-oncoify_names <- function(fullnames) {
+oncofy_names <- function(fullnames) {
   # To lower case
   fullnames <- tolower(fullnames)
 
@@ -73,17 +73,46 @@ oncoify_names <- function(fullnames) {
 }
 
 
-strings_to_letter_dataframe <- function(strings, col1name = "strings", col2name = "letters") {
-  ls_dfs <- lapply(X = strings, function(n) {
-    letters <- unlist(strsplit(n, split = ""))
-    name <- rep(n, times = nchar(n))
-    data.frame(strings = name, letters = letters)
+#' Convert List to Oncoplottable data.frame
+#'
+#' Transforms a named list into a tidy data.frame where each element
+#' is expanded into rows with corresponding sample names.
+#'
+#' @param l A named list where each  top-level element represents a sample
+#' and elements are character vectors describing mutated genes
+#'
+#' @return A data.frame with columns:
+#' \describe{
+#'   \item{sample}{Name of the list element.}
+#'   \item{values}{Values associated with each sample.}
+#' }
+#'
+#' @examples
+#' oncofy_list(list(sample1 = c("geneA", "geneB"), sample2 = "geneC"))
+#'
+#' @export
+oncofy_list <- function(l) {
+  # Assertions
+  if (!is.list(l)) stop("expected list, got ", toString(class(l)))
+
+  # Grab sample names
+  samplenames <- names(l)
+
+  # Error if any elements are unnamed
+  if (is.null(samplenames)) stop("List must be named")
+  if (any(!nzchar(samplenames))) stop("All elements of list must be named")
+
+  # Create dataset
+  ls_dfs <- lapply(seq_along(l), function(i) {
+    s <- samplenames[i]
+    v <- as.character(l[[i]])
+
+    data.frame(
+      sample = rep(s, times = length(v)),
+      genes = v
+    )
   })
 
   data <- as.data.frame(do.call(rbind, args = ls_dfs))
-
-  colnames(data) <- c(col1name, col2name)
-
-  # Return Data
   return(data)
 }

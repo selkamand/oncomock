@@ -27,9 +27,6 @@ datasets <- function() {
 #'
 #' @return a data.frame compatible with ggoncoplot
 #'
-#' @examples
-#' oncomock_dataset_names()
-#'
 oncomock_scientist_names <- function() {
   scientist_names <- c(
     "Maria Gaetana Agnesi",
@@ -94,5 +91,5 @@ oncomock_scientist_names <- function() {
     "Albert Einstein"
   )
 
-  oncoify_names(scientist_names)
+  oncofy_names(scientist_names)
 }

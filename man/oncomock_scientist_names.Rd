@@ -17,7 +17,3 @@ the first names of famous scientists.
 Scientist names were sourced from nextflow's name-generator
 https://github.com/nextflow-io/nextflow
 }
-\examples{
-oncomock_dataset_names()
-
-}
