@@ -18,7 +18,8 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-**oncomock** provides some fun, mock datasets to visualise in ggoncoplot
+**oncomock** provides some fun, mock datasets to visualise in ggoncoplot. 
+It also provides helpers for parsing data into oncoplottable forms
 
 ## Installation
 
@@ -31,10 +32,10 @@ pak::pak("selkamand/oncomock")
 
 ## Quick start
 
-Datasets are preloaded
+Datasets are built into package 
 
-```{r example}
+```{r quick start}
 library(oncomock)
 
-oncomock_datasets()
+head(scientists)
 ```
